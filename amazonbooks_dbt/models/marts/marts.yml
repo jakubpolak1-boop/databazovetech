@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: dim_user
+    description: "Dimenzia používateľov (aktuálny stav, SCD Type 1)"
+    columns:
+      - name: user_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_book
+    description: "Dimenzia kníh"
+    columns:
+      - name: isbn
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    description: "Časová dimenzia hodnotení"
+    columns:
+      - name: date_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_rating
+    description: "Faktová tabuľka hodnotení kníh"
+    columns:
+      - name: rating_id
+        data_tests:
+          - unique
+          - not_null
+      - name: user_id
+        data_tests:
+          - not_null
+      - name: isbn
+        data_tests:
+          - not_null
+      - name: date_id
+        data_tests:
+          - not_null
+      - name: rating
+        data_tests:
+          - not_null
